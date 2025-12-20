@@ -1,14 +1,26 @@
-const router = require("express").Router();
+const express = require("express");
+const router = express.Router();
 const Project = require("../models/Project");
 
-router.post("/", async (req, res) => {
-  const project = await Project.create(req.body);
-  res.json(project);
+/* GET all projects */
+router.get("/", async (req, res) => {
+  try {
+    const projects = await Project.find();
+    res.json(projects);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-router.get("/", async (req, res) => {
-  const projects = await Project.find();
-  res.json(projects);
+/* ADD project */
+router.post("/", async (req, res) => {
+  try {
+    const project = new Project(req.body);
+    await project.save();
+    res.json(project);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 module.exports = router;

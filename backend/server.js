@@ -5,6 +5,9 @@ require("dotenv").config();
 
 const Project = require("./models/Project");
 const Client = require("./models/Client");
+const Contact = require("./models/Contact");
+const Subscriber = require("./models/Subscriber");
+
 
 const app = express();
 app.use(cors({
