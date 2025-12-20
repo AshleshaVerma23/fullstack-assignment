@@ -7,7 +7,11 @@ const Project = require("./models/Project");
 const Client = require("./models/Client");
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: "*",
+  methods: ["GET", "POST", "DELETE"],
+}));
+
 app.use(express.json());
 
 mongoose.connect(process.env.MONGO_URI)
